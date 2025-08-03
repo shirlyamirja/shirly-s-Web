@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTML - CSS - JS Analogy Demo</title>
+  <style>
+        :root {
+      --bone-color: #bfbfbf;
+      --skin-color: #ffdab9;
+      --muscle-color: #ff8080;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 2rem;
+      background: #f4f7fa;
+    }
+
+    h1 {
+      margin-bottom: 0.5rem;
+    }
+    p {
+      margin-top: 0;
+      margin-bottom: 1.5rem;
+    }
+
+    .figure {
+      position: relative;
+      width: 150px;
+      height: 280px;
+      margin: 2rem auto;
+    }
+
+    .bone {
+      position: absolute;
+      background: var(--bone-color);
+    }
+
+    .head {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .torso {
+      width: 12px;
+      height: 100px;
+      top: 60px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .arm {
+      width: 60px;
+      height: 12px;
+      top: 70px;
+      background: var(--bone-color);
+    }
+
+    .arm.left {
+      left: calc(50% - 60px);
+    }
+
+    .arm.right {
+      left: 50%;
+    }
+
+    .leg {
+      width: 12px;
+      height: 90px;
+      top: 160px;
+      background: var(--bone-color);
+    }
+
+    .leg.left {
+      left: calc(50% - 15px);
+    }
+
+    .leg.right {
+      left: calc(50% + 3px);
+    }
+
+    .skin .bone {
+      background: var(--skin-color);
+      box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
+    }
+
+    .animate {
+      animation: wave 2s ease-in-out infinite;
+    }
+
+    @keyframes wave {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(20deg); }
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .controls button {
+      padding: 0.6rem 1.2rem;
+      font-size: 1rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background: #4a8af4;
+      color: #fff;
+      transition: background 0.3s;
+    }
+
+    .controls button:hover {
+      background: #376cd1;
+    }
+</style>
+</head>
+<body>
+  <h1>Website Anatomy Analogy</h1>
+  <p><strong>HTML</strong> = Skeleton | <strong>CSS</strong> = Skin | <strong>JavaScript</strong> = Brain & Muscles</p>
+
+  <div id="stickFigure" class="figure">
+    <div class="bone head"></div>
+    <div class="bone torso"></div>
+    <div class="bone arm left"></div>
+    <div class="bone arm right"></div>
+    <div class="bone leg left"></div>
+    <div class="bone leg right"></div>
+  </div>
+
+  <div class="controls">
+    <button id="toggleSkinBtn">Add Skin (CSS)</button>
+    <button id="toggleMoveBtn">Add Movement (JS)</button>
+  </div>
+  <script>
+      const figure = document.getElementById('stickFigure');
+    const skinBtn = document.getElementById('toggleSkinBtn');
+    const moveBtn = document.getElementById('toggleMoveBtn');
+
+    skinBtn.addEventListener('click', () => {
+      figure.classList.toggle('skin');
+      skinBtn.textContent = figure.classList.contains('skin')
+        ? 'Remove Skin (CSS)'
+        : 'Add Skin (CSS)';
+    });
+
+    moveBtn.addEventListener('click', () => {
+      const rightArm = figure.querySelector('.arm.right');
+      rightArm.classList.toggle('animate');
+      moveBtn.textContent = rightArm.classList.contains('animate')
+        ? 'Stop Movement (JS)'
+        : 'Add Movement (JS)';
+    });
+  </script>
+</body>
+</html>
